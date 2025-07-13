@@ -37,11 +37,22 @@ TargetPosition? getTargetCurrent(
         offset = renderBoxRed.localToGlobal(Offset.zero);
       }
 
+      // Apply the custom offset if provided
+      if (target.offset != null) {
+        offset = offset + target.offset!;
+      }
+
       return TargetPosition(size, offset);
     } catch (e) {
       throw NotFoundTargetException(target.identify);
     }
   } else {
+    // If using targetPosition directly, still apply offset if provided
+    if (target.targetPosition != null && target.offset != null) {
+      final originalPosition = target.targetPosition!;
+      final newOffset = originalPosition.offset + target.offset!;
+      return TargetPosition(originalPosition.size, newOffset);
+    }
     return target.targetPosition;
   }
 }
