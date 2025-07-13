@@ -104,15 +104,10 @@ abstract class AnimatedFocusLightState extends State<AnimatedFocusLight>
     super.initState();
     _currentFocus = widget.initialFocus;
     _targetFocus = widget.targets[_currentFocus];
-    _controller = AnimationController(
-      vsync: this,
-      duration: focusDuration,
-    )..addStatusListener(_listener);
+    _controller = AnimationController(vsync: this, duration: focusDuration)
+      ..addStatusListener(_listener);
 
-    _curvedAnimation = CurvedAnimation(
-      parent: _controller,
-      curve: Curves.ease,
-    );
+    _curvedAnimation = CurvedAnimation(parent: _controller, curve: Curves.ease);
 
     Future.delayed(Duration.zero, _runFocus);
   }
@@ -137,10 +132,7 @@ abstract class AnimatedFocusLightState extends State<AnimatedFocusLight>
     _revertAnimation();
   }
 
-  Future _tapHandler({
-    bool targetTap = false,
-    bool overlayTap = false,
-  }) async {
+  Future _tapHandler({bool targetTap = false, bool overlayTap = false}) async {
     if (_isAnimating) return;
     nextIndex++;
     if (targetTap) {
@@ -230,9 +222,7 @@ abstract class AnimatedFocusLightState extends State<AnimatedFocusLight>
     return SizedBox(
       width: double.maxFinite,
       height: double.maxFinite,
-      child: CustomPaint(
-        painter: _getPainter(targetFocus),
-      ),
+      child: CustomPaint(painter: _getPainter(targetFocus)),
     );
   }
 
@@ -326,8 +316,7 @@ class AnimatedStaticFocusLightState extends AnimatedFocusLightState {
                 Positioned(
                   left: left,
                   top: top,
-                  child: InkWell(
-                    borderRadius: _betBorderRadiusTarget(),
+                  child: GestureDetector(
                     onTapDown: _tapHandlerForPosition,
                     onTap: _onTargetTap,
                     child: Container(
@@ -336,7 +325,7 @@ class AnimatedStaticFocusLightState extends AnimatedFocusLightState {
                       height: height,
                     ),
                   ),
-                )
+                ),
               ],
             );
           },
@@ -436,7 +425,7 @@ class AnimatedPulseFocusLightState extends AnimatedFocusLightState {
                           height: height,
                         ),
                       ),
-                    )
+                    ),
                   ],
                 );
               },
