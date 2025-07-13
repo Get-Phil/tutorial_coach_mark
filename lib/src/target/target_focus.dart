@@ -21,6 +21,7 @@ class TargetFocus {
     this.unFocusAnimationDuration,
     this.pulseVariation,
     this.offset,
+    this.maxRadius,
   }) : assert(keyTarget != null || targetPosition != null);
 
   final dynamic identify;
@@ -39,9 +40,10 @@ class TargetFocus {
   final Duration? unFocusAnimationDuration;
   final Tween<double>? pulseVariation;
   final Offset? offset;
+  final double? maxRadius;
 
   @override
   String toString() {
-    return 'TargetFocus{identify: $identify, keyTarget: $keyTarget, targetPosition: $targetPosition, contents: $contents, shape: $shape, offset: $offset}';
+    return 'TargetFocus{identify: $identify, keyTarget: $keyTarget, targetPosition: $targetPosition, contents: $contents, shape: $shape, offset: $offset, maxRadius: $maxRadius}';
   }
 }

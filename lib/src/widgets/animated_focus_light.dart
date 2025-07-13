@@ -32,6 +32,7 @@ class AnimatedFocusLight extends StatefulWidget {
     this.rootOverlay = false,
     this.initialFocus = 0,
     this.backgroundSemanticLabel,
+    this.maxRadius,
   })  : assert(targets.length > 0),
         super(key: key);
 
@@ -55,6 +56,7 @@ class AnimatedFocusLight extends StatefulWidget {
   final ImageFilter? imageFilter;
   final int initialFocus;
   final String? backgroundSemanticLabel;
+  final double? maxRadius;
 
   @override
   // ignore: no_logic_in_create_state
@@ -183,6 +185,12 @@ abstract class AnimatedFocusLightState extends State<AnimatedFocusLight>
         _sizeCircle = targetPosition.size.height * 0.6 + _getPaddingFocus();
       } else {
         _sizeCircle = targetPosition.size.width * 0.6 + _getPaddingFocus();
+      }
+
+      // Apply max radius limit if specified
+      final maxRadiusLimit = _targetFocus.maxRadius ?? widget.maxRadius;
+      if (maxRadiusLimit != null && _sizeCircle > maxRadiusLimit) {
+        _sizeCircle = maxRadiusLimit;
       }
     });
 
