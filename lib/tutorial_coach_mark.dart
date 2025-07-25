@@ -72,6 +72,12 @@ class TutorialCoachMark {
   final ImageFilter? imageFilter;
   final String? backgroundSemanticLabel;
   final int initialFocus;
+
+  /// The radius to use for circular highlights when shape is [ShapeLightFocus.Circle].
+  ///
+  /// When specified, this value is used as the actual radius of the highlight circle.
+  /// If not specified, the radius is calculated automatically based on the target size.
+  /// Individual targets can override this value by setting their own maxRadius property.
   final double? maxRadius;
   final GlobalKey<TutorialCoachMarkWidgetState> _widgetKey = GlobalKey();
   final bool disableBackButton;

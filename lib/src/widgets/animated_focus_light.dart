@@ -181,16 +181,16 @@ abstract class AnimatedFocusLightState extends State<AnimatedFocusLight>
         targetPosition.offset.dy + (targetPosition.size.height / 2),
       );
 
-      if (targetPosition.size.height > targetPosition.size.width) {
-        _sizeCircle = targetPosition.size.height * 0.6 + _getPaddingFocus();
+      // Use maxRadius as the actual radius if specified, otherwise calculate based on target size
+      final specifiedRadius = _targetFocus.maxRadius ?? widget.maxRadius;
+      if (specifiedRadius != null) {
+        _sizeCircle = specifiedRadius;
       } else {
-        _sizeCircle = targetPosition.size.width * 0.6 + _getPaddingFocus();
-      }
-
-      // Apply max radius limit if specified
-      final maxRadiusLimit = _targetFocus.maxRadius ?? widget.maxRadius;
-      if (maxRadiusLimit != null && _sizeCircle > maxRadiusLimit) {
-        _sizeCircle = maxRadiusLimit;
+        if (targetPosition.size.height > targetPosition.size.width) {
+          _sizeCircle = targetPosition.size.height * 0.6 + _getPaddingFocus();
+        } else {
+          _sizeCircle = targetPosition.size.width * 0.6 + _getPaddingFocus();
+        }
       }
     });
 
