@@ -263,6 +263,90 @@ class TutorialCoachMarkWidgetState extends State<TutorialCoachMarkWidget>
             bottom = null;
           }
           break;
+        case ContentAlign.topLeft:
+          {
+            width = i.width ?? ancestorBox.size.width;
+            if (i.width != null) {
+              // Position above target, shifted half width to the left
+              width = width > ancestorBox.size.width
+                  ? ancestorBox.size.width
+                  : width;
+              left = positioned.dx - (width / 2) - (width / 4);
+              // Ensure content doesn't go off screen edges
+              if (left! < 0) left = 0;
+              if (left! + width > ancestorBox.size.width) {
+                left = ancestorBox.size.width - width;
+              }
+            } else {
+              left = 0;
+            }
+            top = null;
+            bottom = haloHeight + (ancestorBox.size.height - positioned.dy);
+          }
+          break;
+        case ContentAlign.topRight:
+          {
+            width = i.width ?? ancestorBox.size.width;
+            if (i.width != null) {
+              // Position above target, shifted half width to the right
+              width = width > ancestorBox.size.width
+                  ? ancestorBox.size.width
+                  : width;
+              left = positioned.dx - (width / 2) + (width / 4);
+              // Ensure content doesn't go off screen edges
+              if (left! < 0) left = 0;
+              if (left! + width > ancestorBox.size.width) {
+                left = ancestorBox.size.width - width;
+              }
+            } else {
+              left = 0;
+            }
+            top = null;
+            bottom = haloHeight + (ancestorBox.size.height - positioned.dy);
+          }
+          break;
+        case ContentAlign.bottomLeft:
+          {
+            width = i.width ?? ancestorBox.size.width;
+            if (i.width != null) {
+              // Position below target, shifted half width to the left
+              width = width > ancestorBox.size.width
+                  ? ancestorBox.size.width
+                  : width;
+              left = positioned.dx - (width / 2) - (width / 4);
+              // Ensure content doesn't go off screen edges
+              if (left! < 0) left = 0;
+              if (left! + width > ancestorBox.size.width) {
+                left = ancestorBox.size.width - width;
+              }
+            } else {
+              left = 0;
+            }
+            top = positioned.dy + haloHeight;
+            bottom = null;
+          }
+          break;
+        case ContentAlign.bottomRight:
+          {
+            width = i.width ?? ancestorBox.size.width;
+            if (i.width != null) {
+              // Position below target, shifted half width to the right
+              width = width > ancestorBox.size.width
+                  ? ancestorBox.size.width
+                  : width;
+              left = positioned.dx - (width / 2) + (width / 4);
+              // Ensure content doesn't go off screen edges
+              if (left! < 0) left = 0;
+              if (left! + width > ancestorBox.size.width) {
+                left = ancestorBox.size.width - width;
+              }
+            } else {
+              left = 0;
+            }
+            top = positioned.dy + haloHeight;
+            bottom = null;
+          }
+          break;
         case ContentAlign.custom:
           {
             left = i.customPosition!.left;

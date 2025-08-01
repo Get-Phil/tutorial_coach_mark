@@ -19,7 +19,17 @@ class CustomTargetContentPosition {
   }
 }
 
-enum ContentAlign { top, bottom, left, right, custom }
+enum ContentAlign {
+  top,
+  bottom,
+  left,
+  right,
+  topLeft,
+  topRight,
+  bottomLeft,
+  bottomRight,
+  custom
+}
 
 typedef TargetContentBuilder = Widget Function(
   BuildContext context,
@@ -50,6 +60,10 @@ class TargetContent {
   ///   horizontally above or below the target focus point, not the entire screen.
   /// - For [ContentAlign.left] and [ContentAlign.right]: The content will use the
   ///   specified width (up to the available space) and be vertically centered with the target.
+  /// - For [ContentAlign.topLeft] and [ContentAlign.topRight]: The content will be positioned
+  ///   above the target, shifted half the content width to the left or right respectively.
+  /// - For [ContentAlign.bottomLeft] and [ContentAlign.bottomRight]: The content will be positioned
+  ///   below the target, shifted half the content width to the left or right respectively.
   /// - For [ContentAlign.custom]: The content will use the specified width within
   ///   the custom positioning constraints.
   ///

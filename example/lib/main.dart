@@ -460,50 +460,34 @@ class MyHomePageState extends State<MyHomePage> {
         keyTarget: keyButton4,
         contents: [
           TargetContent(
-            align: ContentAlign.left,
-            child: const Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(
-                  "Multiples content",
-                  style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                      fontSize: 20.0),
-                ),
-                Padding(
-                  padding: EdgeInsets.only(top: 10.0),
-                  child: Text(
-                    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin pulvinar tortor eget maximus iaculis.",
-                    style: TextStyle(color: Colors.white),
-                  ),
-                )
-              ],
-            ),
-          ),
-          TargetContent(
-              align: ContentAlign.top,
+            align: ContentAlign.bottomLeft,
+            width: 180,
+            child: Container(
+              decoration: BoxDecoration(
+                color: Colors.orange,
+                borderRadius: BorderRadius.circular(8),
+              ),
+              padding: const EdgeInsets.all(16),
               child: const Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   Text(
-                    "Multiples content",
+                    "Bottom Left Corner",
                     style: TextStyle(
                         fontWeight: FontWeight.bold,
                         color: Colors.white,
-                        fontSize: 20.0),
+                        fontSize: 16.0),
                   ),
-                  Padding(
-                    padding: EdgeInsets.only(top: 10.0),
-                    child: Text(
-                      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin pulvinar tortor eget maximus iaculis.",
-                      style: TextStyle(color: Colors.white),
-                    ),
-                  )
+                  SizedBox(height: 8),
+                  Text(
+                    "This content is positioned at the bottom-left corner with 180px width.",
+                    style: TextStyle(color: Colors.white),
+                  ),
                 ],
-              ))
+              ),
+            ),
+          ),
         ],
         shape: ShapeLightFocus.RRect,
       ),
@@ -542,36 +526,31 @@ class MyHomePageState extends State<MyHomePage> {
       keyTarget: keyButton3,
       contents: [
         TargetContent(
-          align: ContentAlign.top,
-          child: Column(
-            children: <Widget>[
-              InkWell(
-                onTap: () {
-                  tutorialCoachMark.previous();
-                },
-                child: Padding(
-                  padding: const EdgeInsets.all(10.0),
-                  child: Image.network(
-                    "https://juststickers.in/wp-content/uploads/2019/01/flutter.png",
-                    height: 200,
-                  ),
-                ),
-              ),
-              const Padding(
-                padding: EdgeInsets.only(bottom: 20.0),
-                child: Text(
-                  "Image Load network",
+          align: ContentAlign.topRight,
+          width: 200,
+          child: Container(
+            decoration: BoxDecoration(
+              color: Colors.purple,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            padding: const EdgeInsets.all(16),
+            child: const Column(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Text(
+                  "Top Right Corner",
                   style: TextStyle(
                       color: Colors.white,
                       fontWeight: FontWeight.bold,
-                      fontSize: 20.0),
+                      fontSize: 16.0),
                 ),
-              ),
-              const Text(
-                "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin pulvinar tortor eget maximus iaculis.",
-                style: TextStyle(color: Colors.white),
-              ),
-            ],
+                SizedBox(height: 8),
+                Text(
+                  "This content is positioned at the top-right corner of the target with a fixed width of 200px.",
+                  style: TextStyle(color: Colors.white),
+                ),
+              ],
+            ),
           ),
         ),
       ],
