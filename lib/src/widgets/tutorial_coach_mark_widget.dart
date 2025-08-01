@@ -196,34 +196,71 @@ class TutorialCoachMarkWidgetState extends State<TutorialCoachMarkWidget>
       switch (i.align) {
         case ContentAlign.bottom:
           {
-            width = ancestorBox.size.width;
-            left = 0;
+            width = i.width ?? ancestorBox.size.width;
+            if (i.width != null) {
+              // Center the content horizontally above/below the target focus point
+              // Ensure it doesn't exceed screen bounds
+              width = width > ancestorBox.size.width
+                  ? ancestorBox.size.width
+                  : width;
+              left = positioned.dx - (width / 2);
+              // Ensure content doesn't go off screen edges
+              if (left! < 0) left = 0;
+              if (left! + width > ancestorBox.size.width) {
+                left = ancestorBox.size.width - width;
+              }
+            } else {
+              left = 0;
+            }
             top = positioned.dy + haloHeight;
             bottom = null;
           }
           break;
         case ContentAlign.top:
           {
-            width = ancestorBox.size.width;
-            left = 0;
+            width = i.width ?? ancestorBox.size.width;
+            if (i.width != null) {
+              // Center the content horizontally above/below the target focus point
+              // Ensure it doesn't exceed screen bounds
+              width = width > ancestorBox.size.width
+                  ? ancestorBox.size.width
+                  : width;
+              left = positioned.dx - (width / 2);
+              // Ensure content doesn't go off screen edges
+              if (left! < 0) left = 0;
+              if (left! + width > ancestorBox.size.width) {
+                left = ancestorBox.size.width - width;
+              }
+            } else {
+              left = 0;
+            }
             top = null;
             bottom = haloHeight + (ancestorBox.size.height - positioned.dy);
           }
           break;
         case ContentAlign.left:
           {
-            width = positioned.dx - haloWidth;
-            left = 0;
-            top = positioned.dy - target!.size.height / 2 - haloHeight;
+            final availableWidth = positioned.dx - haloWidth;
+            width = i.width != null
+                ? (i.width! > availableWidth ? availableWidth : i.width!)
+                : availableWidth;
+            left = i.width != null ? positioned.dx - haloWidth - width : 0;
+            // Center the content vertically relative to the target
+            top = positioned.dy - (target!.size.height / 2);
             bottom = null;
           }
           break;
         case ContentAlign.right:
           {
+            final availableWidth =
+                ancestorBox.size.width - (positioned.dx + haloWidth);
+            width = i.width != null
+                ? (i.width! > availableWidth ? availableWidth : i.width!)
+                : availableWidth;
             left = positioned.dx + haloWidth;
-            top = positioned.dy - target!.size.height / 2 - haloHeight;
+            // Center the content vertically relative to the target
+            top = positioned.dy - (target!.size.height / 2);
             bottom = null;
-            width = ancestorBox.size.width - left!;
           }
           break;
         case ContentAlign.custom:
@@ -232,7 +269,7 @@ class TutorialCoachMarkWidgetState extends State<TutorialCoachMarkWidget>
             right = i.customPosition!.right;
             top = i.customPosition!.top;
             bottom = i.customPosition!.bottom;
-            width = ancestorBox.size.width;
+            width = i.width ?? ancestorBox.size.width;
           }
           break;
       }

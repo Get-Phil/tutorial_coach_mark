@@ -33,6 +33,7 @@ class TargetContent {
     this.child,
     this.customPosition,
     this.builder,
+    this.width,
   }) : assert(!(align == ContentAlign.custom && customPosition == null));
 
   final ContentAlign align;
@@ -41,8 +42,23 @@ class TargetContent {
   final Widget? child;
   final TargetContentBuilder? builder;
 
+  /// The fixed width for the content. If null, the width will be calculated automatically
+  /// based on the alignment and screen dimensions.
+  ///
+  /// When a width is specified:
+  /// - For [ContentAlign.top] and [ContentAlign.bottom]: The content will be centered
+  ///   horizontally above or below the target focus point, not the entire screen.
+  /// - For [ContentAlign.left] and [ContentAlign.right]: The content will use the
+  ///   specified width (up to the available space) and be vertically centered with the target.
+  /// - For [ContentAlign.custom]: The content will use the specified width within
+  ///   the custom positioning constraints.
+  ///
+  /// The content will automatically stay within screen bounds - if the specified width
+  /// would cause the content to go off-screen, it will be adjusted accordingly.
+  final double? width;
+
   @override
   String toString() {
-    return 'ContentTarget{align: $align, child: $child}';
+    return 'ContentTarget{align: $align, child: $child, width: $width}';
   }
 }
